@@ -31,7 +31,7 @@
 ### drawCircle	
 * C++/Arduino原型:
 
-  >void DFRobot_GDL::drawCircle(int16_t x0, int16_t y0, int16_t r, uint16_t color) 
+  >`void DFRobot_GDL::drawCircle(int16_t x0, int16_t y0, int16_t r, uint16_t color)` 
 
 * 说明:`r` 在位置绘制一个半径为r的圆`(x0, y0)`。圆的直径为`2*r+1`。`color`可以使用指定的颜色进行绘制
 * 参数: 
