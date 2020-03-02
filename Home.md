@@ -1,7 +1,7 @@
 # GDL的API函数列表
 * C++/Aduino示例教程
 * 参考
-    * [drawCircle](###drawCircle)
+    * [drawCircle](#drawCircle)
     * [drawCircleHelper](###drawCircleHelper)
     * [fillCircle](###fillCircle)
     * [fillCircleHelper](###fillCircleHelper)
