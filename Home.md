@@ -2,7 +2,7 @@
 * C++/Aduino示例教程
 * 参考
     * [drawCircle](### drawCircle)
-    * [drawCircleHelper](### drawCircleHelper)
+    * [drawCircleHelper](###drawCircleHelper)
     * [fillCircle](### fillCircle)
     * [fillCircleHelper](### fillCircleHelper)
     * [drawTriangle](### drawTriangle)
