@@ -1,26 +1,26 @@
 # GDL的API函数列表
 * C++/Aduino示例教程
 * 参考
-    * [drawCircle](###drawCircle)<br>
-    * [drawCircleHelper](###drawCircleHelper)<br>
-    * [fillCircle](###fillCircle)<br>
-    * [fillCircleHelper](###fillCircleHelper)<br>
-    * [drawTriangle](###drawTriangle)<br>
-    * [fillTriangle](###fillTriangle)<br>
-    * [drawRoundRect](###drawRoundRect)<br>
-    * [fillRoundRect](###fillRoundRect)<br>
-    * [drawBitmap](###drawBitmap)<br>
-    * [drawXBitmap](###drawXBitmap)<br>
-    * [drawGrayscaleBitmap](###drawGrayscaleBitmap)<br>
-    * [drawRGBBitmap](###drawRGBBitmap)<br>
-    * [drawChar](###drawChar)<br>
-    * [getTextBounds](###getTextBounds)<br>
-    * [setTextSize](###setTextSize)<br>
-    * [setFont](###setFont)<br>
-    * [setCursor](###setCursor)<br>
-    * [setTextColor](###setTextColor)<br>
-    * [setTextWrap](###setTextWrap)<br>
-    * [cp437](###cp437)<br>
+    * [drawCircle](### drawCircle)
+    * [drawCircleHelper](### drawCircleHelper)
+    * [fillCircle](### fillCircle)
+    * [fillCircleHelper](### fillCircleHelper)
+    * [drawTriangle](### drawTriangle)
+    * [fillTriangle](### fillTriangle)
+    * [drawRoundRect](### drawRoundRect)
+    * [fillRoundRect](### fillRoundRect)
+    * [drawBitmap](### drawBitmap)
+    * [drawXBitmap](### drawXBitmap)
+    * [drawGrayscaleBitmap](### drawGrayscaleBitmap)
+    * [drawRGBBitmap](### drawRGBBitmap)
+    * [drawChar](### drawChar)
+    * [getTextBounds](### getTextBounds)
+    * [setTextSize](### setTextSize)
+    * [setFont](### setFont)
+    * [setCursor](### setCursor)
+    * [setTextColor](### setTextColor)
+    * [setTextWrap](### setTextWrap)
+    * [cp437](### cp437)
 	
 	
 ## C++/Aduino示例教程
