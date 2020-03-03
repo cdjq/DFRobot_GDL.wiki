@@ -245,12 +245,12 @@ void DFRobot_GDL::drawTriangle(int16_t x0, int16_t y0, int16_t x1, int16_t y1,in
 
 * **说明:** 绘制一个空心三角形。参数为16位，`x0/y0`,`x1/y1`,`x2/y2`为三角形的3个点。
 * **参数:**
-    * `x0`:X位置点0。
-    * `y0`:X位置点0。	
-	* `x1`:X位置点1。
-	* `y1`:X位置点1。
-	* `x2`:X位置点2。
-	* `y2`:X位置点2。
+    * `x0`:X0位置点。
+    * `y0`:y0位置点。	
+	* `x1`:X1位置点。
+	* `y1`:y1位置点。
+	* `x2`:X2位置点。
+	* `y2`:y2位置点。
 	* `color`:三角形的颜色，该颜色为RGB565格式。
 * **返回值:** 无
 
@@ -264,12 +264,12 @@ void DFRobot_GDL::fillTriangle(int16_t x0, int16_t y0, int16_t x1, int16_t y1,in
 
 * **说明:** 绘制一个实心三角形。参数为16位，`x0/y0`,`x1/y1`,`x2/y2`为三角形的3个点。
 * **参数:**
-    * `x0`:X位置点0。
-    * `y0`:X位置点0。	
-	* `x1`:X位置点1。
-	* `y1`:X位置点1。
-	* `x2`:X位置点2。
-	* `y2`:X位置点2。
+    * `x0`:X0位置点。
+    * `y0`:y0位置点。	
+	* `x1`:X1位置点。
+	* `y1`:y1位置点。
+	* `x2`:X2位置点。
+	* `y2`:y2位置点。
 	* `color`:角形的颜色，该颜色为RGB565格式。
 * **返回值:** 无
 
@@ -357,17 +357,11 @@ void DFRobot_GDL::drawXBitmap(int16_t x, int16_t y, const uint8_t bitmap[],int16
     
 ```
 void DFRobot_GDL::drawGrayscaleBitmap(int16_t x, int16_t y, const uint8_t bitmap[],int16_t w, int16_t h)
-```
 
-```
 void DFRobot_GDL::drawGrayscaleBitmap(int16_t x, int16_t y, uint8_t *bitmap,int16_t w, int16_t h)
-```
 
-```
 void DFRobot_GDL::drawGrayscaleBitmap(int16_t x, int16_t y,const uint8_t bitmap[], const uint8_t mask[],int16_t w, int16_t h)
-```
 
-```
 void DFRobot_GDL::drawGrayscaleBitmap(int16_t x, int16_t y,uint8_t *bitmap, uint8_t *mask, int16_t w, int16_t h)
 ```
 * **说明:** `drawGrayscaleBitmap`重载了多个函数,它旨在指定的位置(x,y)绘制一个progmemeresident 8位图像(灰度)。
@@ -386,17 +380,11 @@ void DFRobot_GDL::drawGrayscaleBitmap(int16_t x, int16_t y,uint8_t *bitmap, uint
 
 ```
 void DFRobot_GDL::drawRGBBitmap(int16_t x, int16_t y, const uint16_t bitmap[],int16_t w, int16_t h)
-```
 
-```
 void DFRobot_GDL::drawRGBBitmap(int16_t x, int16_t y, uint16_t *bitmap,int16_t w, int16_t h)
-```
 
-```
 void DFRobot_GDL::drawRGBBitmap(int16_t x, int16_t y,const uint16_t bitmap[], const uint8_t mask[],int16_t w, int16_t h)
-```
 
-```
 void drawRGBBitmap(int16_t x, int16_t y,uint16_t *bitmap, uint8_t *mask, int16_t w, int16_t h)
 ```
 * **说明:** `drawRGBBitmap`重载了多个函数。在指定的`x`,`y`位置（位图的左上角）绘制ram驻留的16位图像(RGB 5/6/5)；用于16位显示设备；未进行颜色还原。位图的某些部分可能不在显示边界之内。位图由数组指定`bitmap`或者是指向位图开始的指针；`mask`是带掩码位图的字节数组。`w`,`h`为位图的高度和宽度。
@@ -415,9 +403,7 @@ void drawRGBBitmap(int16_t x, int16_t y,uint16_t *bitmap, uint8_t *mask, int16_t
 
 ```
 void DFRobot_GDL::drawChar(int16_t x, int16_t y, unsigned char c, uint16_t color,uint16_t bg, uint8_t size)
-```
 
-```
 void DFRobot_GDL::drawChar(int16_t x, int16_t y, unsigned char c, uint16_t color,uint16_t bg, uint8_t size_x,uint8_t size_y)
 ```
 * **说明:** `drawChar`旨在画一个字符，它也进行了重载。在指定的`x`,`y`位置（字符的左上角）绘制字符。`size`为设置字体放大等级。`size_z`和`size_y`旨在自定义设置字体的长和宽的放大等级。
@@ -437,13 +423,9 @@ void DFRobot_GDL::drawChar(int16_t x, int16_t y, unsigned char c, uint16_t color
 
 ```
 void DFRobot_GDL::getTextBounds(const char *string, int16_t x, int16_t y,int16_t *x1, int16_t *y1, uint16_t *w, uint16_t *h)
-```
 
-```
 void DFRobot_GDL::getTextBounds(const __FlashStringHelper *s, int16_t x, int16_t y,int16_t *x1, int16_t *y1, uint16_t *w, uint16_t *h)
-```
 
-```
 void DFRobot_GDL::getTextBounds(const String &str, int16_t x, int16_t y,int16_t *x1, int16_t *y1, uint16_t *w, uint16_t *h)
 ```
 
@@ -506,9 +488,7 @@ int16_t getCursorY(void)
 
 ```
 void DFRobot_GDL::setTextSize(uint8_t s)
-```
 
-```
 void DFRobot_GDL::setTextSize(uint8_t sx, uint8_t sy)
 ```
 
@@ -571,8 +551,7 @@ void setCursor(int16_t x, int16_t y)
 
 ```
 void setTextColor(uint16_t c)
-```
-```
+
 void setTextColor(uint16_t c, uint16_t bg)
 ```
 
