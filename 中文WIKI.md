@@ -1,6 +1,6 @@
 # GDL的API函数列表
-* C++/Aduino示例教程
-* 参考
+* [C++/Aduino示例教程](#C++/Aduino示例教程)
+* [参考](#参考)
     * [begin](#begin)
     * [drawPixel](#drawPixel)
     * [fillScreen](#fillScreen)
@@ -36,10 +36,40 @@
     * [cp437](#cp437)
 	
 	
-## C++/Aduino示例教程
+# C++/Aduino示例教程
 ```
-	代码
+	#include "DFRobot_GDL.h"
+
+    #define TFT_DC  2
+    #define TFT_CS  3
+    #define TFT_RST 4
+
+    DFRobot_ST7789_240x240_HW_SPI screen(/*dc=*/TFT_DC,/*cs=*/TFT_CS,/*rst=*/TFT_RST);
+
+    void setup() {
+      Serial.begin(115200);
+      screen.begin();
+    }
+
+    void loop(){
+        ///设置字体字号为4 字号范围1-4
+        screen.setTextSize(2);
+        //设置屏幕颜色
+        screen.fillScreen(COLOR_RGB565_BLACK);
+        screen.setFont(&FreeMono12pt7b);//设置字体为FreeMono12pt7b
+        screen.setCursor(/*x=*/10,/*y=*/120);
+        //设置文本颜色
+        screen.setTextColor(COLOR_RGB565_LGRAY);
+        //设置文本自动换行模式,true=文本自动换行，false=不自动换行
+        screen.setTextWrap(true);
+        screen.print("HelloWorld!");
+        delay(500);
+    }
 ```
+* **说明:** 在`ino`文件中，我们针对不同IC和分辨率的屏幕，我们都有不同的构造函数；不同MCU定义了不同的引脚。用户直接调用即可。所有其他参数决定了显示器的接线。
+
+
+# 参考
 
 ## begin
 *  **C原型:**
@@ -60,11 +90,12 @@ void DFRobot_GDL::drawPixel(int16_t x, int16_t y, uint16_t color)
 ```
 
 * **说明:** 在位置`(x, y)`绘制一个像素点。
+* **参数:**
 	* `x`:像素点的x坐标位置。
 	* `y`:像素点的y坐标位置。
 	* `color`:像素点的颜色，该颜色为RGB565格式。
 * **返回值:** 无
-* **例:**
+
 
 ## fillScreen	
 * **C++/Arduino原型:**
@@ -77,7 +108,6 @@ void DFRobot_GDL::fillScreen(uint16_t color)
 * **参数:** 
 	* `color`:填充屏幕的颜色，该颜色为RGB565格式。
 * **返回值:** 无
-* **例:**
 
 ## drawFastVLine	
 * **C++/Arduino原型:**
@@ -93,7 +123,7 @@ void DFRobot_GDL::drawFastVLine(int16_t x, int16_t y, int16_t h, uint16_t color)
     * `h`:垂直线的高度。 
 	* `color`:垂直线的颜色，该颜色为RGB565格式。
 * **返回值:** 无
-* **例:**
+
 
 ## drawFastHLine	
 * **C++/Arduino原型:**
@@ -109,7 +139,6 @@ void DFRobot_GDL::drawFastHLine(int16_t x, int16_t y, int16_t h, uint16_t color)
     * `h`:水平线的高度。 
 	* `color`:水平线的颜色，该颜色为RGB565格式。
 * **返回值:** 无
-* **例:**
 
 ## drawRect	
 * **C++/Arduino原型:**
@@ -126,7 +155,7 @@ void DFRobot_GDL::drawRect(int16_t x, int16_t y, int16_t w, int16_t h, uint16_t 
     * `h`:矩形的高度。
 	* `color`:矩形的颜色，该颜色为RGB565格式。
 * **返回值:** 无
-* **例:**
+
 
 ## fillRect	
 * **C++/Arduino原型:**
@@ -143,7 +172,6 @@ void DFRobot_GDL::fillRect(int16_t x, int16_t y, int16_t w, int16_t h, uint16_t 
     * `h`:矩形的高度。
 	* `color`:矩形的颜色，该颜色为RGB565格式。
 * **返回值:** 无
-* **例:**
 
 
 ## drawCircle	
@@ -159,7 +187,6 @@ void DFRobot_GDL::drawCircle(int16_t x0, int16_t y0, int16_t r, uint16_t color)
 	* `r`:定义圆的大小:Radus = `r`。
 	* `color`:定义绘制颜色。
 * **返回值:** 无
-* **例:**
 	
 
 ## drawCircleHelper
@@ -176,7 +203,7 @@ void GDFRobot_GDL::drawCircleHelper(int16_t x0, int16_t y0, int16_t r, uint8_t c
 	* `cornername`:屏蔽位＃1或位＃2以指示我们正在执行的圆的四分之一。
 	* `color`:圆的颜色，该颜色为RGB565格式。
 * **返回值:** 无
-* **例:**
+
 
 ## fillCircle	
 * **C++/Arduino原型:**
@@ -191,7 +218,6 @@ void DFRobot_GDL::fillCircle(int16_t x0, int16_t y0, int16_t r, uint16_t color)
 	* `r`:定义圆的大小:Radus = `r`。
 	* `color`:圆的颜色，该颜色为RGB565格式。
 * **返回值:** 无
-* **例:**
 
 
 ## fillCircleHelper	
@@ -208,7 +234,6 @@ void DFRobot_GDL::fillCircleHelper(int16_t x0, int16_t y0, int16_t r, uint8_t co
 	* `cornername`:屏蔽位＃1或位＃2以指示我们正在执行的圆的四分之一。
 	* `color`:圆的颜色，该颜色为RGB565格式。
 * **返回值:** 无
-* **例:**  
 
  
 ## drawTriangle	
@@ -228,7 +253,6 @@ void DFRobot_GDL::drawTriangle(int16_t x0, int16_t y0, int16_t x1, int16_t y1,in
 	* `y2`:X位置点2。
 	* `color`:三角形的颜色，该颜色为RGB565格式。
 * **返回值:** 无
-* **例:**
 
   
 ## fillTriangle	
@@ -248,7 +272,6 @@ void DFRobot_GDL::fillTriangle(int16_t x0, int16_t y0, int16_t x1, int16_t y1,in
 	* `y2`:X位置点2。
 	* `color`:角形的颜色，该颜色为RGB565格式。
 * **返回值:** 无
-* **例:**
 
 ## drawRoundRect	
 * **C++/Arduino原型:**
@@ -266,7 +289,7 @@ void DFRobot_GDL::drawRoundRect(int16_t x0, int16_t y0, int16_t w, int16_t h,int
 	* `r`:四个边缘的半径。
 	* `color`:圆角矩形的颜色，该颜色为RGB565格式。
 * **返回值:** 无
-* **例:**
+
 
   
 ## fillRoundRect	
@@ -285,7 +308,7 @@ void DFRobot_GDL::fillRoundRect(int16_t x0, int16_t y0, int16_t w, int16_t h,int
 	* `r`:四个边缘的半径。
 	* `color`:圆角矩形的颜色，该颜色为RGB565格式。
 * **返回值:** 无
-* **例:**
+
 
 ## drawBitmap
 * **C++/Arduino原型:**
@@ -318,8 +341,6 @@ void DFRobot_GDL::drawBitmap(int16_t x, int16_t y, uint8_t *bitmap,int16_t w, in
 * **返回值:** 无
 
 
-
-
 ## drawXBitmap 
 * C++/Arduino原型:
  
@@ -335,7 +356,6 @@ void DFRobot_GDL::drawXBitmap(int16_t x, int16_t y, const uint8_t bitmap[],int16
     * `h`:位图的高度。
     * `color`:绘制16位5-6-5的单色图片颜色。
 * **返回值:** 无
-
 
 
 ## drawGrayscaleBitmap
@@ -578,7 +598,7 @@ void setTextWrap(uint16_t c)
 
 * **说明:** `setTextColor`设置文本对于屏幕宽度是否太长自动换行(否则剪切）。
 * **参数:**
-    * `c`:真用于自动换行，假用于剪裁。
+    * `c`:`true`用于自动换行，`false`用于剪裁。
 
 * **返回值:** 无
 
