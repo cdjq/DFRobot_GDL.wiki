@@ -38,7 +38,7 @@
 	
 # C++/Aduino示例教程
 ```
-	#include "DFRobot_GDL.h"
+    #include "DFRobot_GDL.h"
 
     #define TFT_DC  2
     #define TFT_CS  3
@@ -47,8 +47,8 @@
     DFRobot_ST7789_240x240_HW_SPI screen(/*dc=*/TFT_DC,/*cs=*/TFT_CS,/*rst=*/TFT_RST);
 
     void setup() {
-      Serial.begin(115200);
-      screen.begin();
+        Serial.begin(115200);
+        screen.begin();
     }
 
     void loop(){
