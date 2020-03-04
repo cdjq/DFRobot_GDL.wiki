@@ -1,4 +1,4 @@
-* [切换到英文wiki](https://github.com/cdjq/DFRobot_GDL/wiki/English-WIKI)
+* [Switch to English wiki](https://github.com/cdjq/DFRobot_GDL/wiki/English-WIKI)
 
 # GDL的API函数列表
 * [C++/Aduino示例教程](#C++/Aduino示例教程)
