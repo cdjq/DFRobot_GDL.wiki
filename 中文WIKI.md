@@ -37,7 +37,7 @@
 	
 	
 # C++/Aduino示例教程
-```
+```C++
     #include "DFRobot_GDL.h"
 
     #define TFT_DC  2
