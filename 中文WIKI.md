@@ -47,8 +47,8 @@
     DFRobot_ST7789_240x240_HW_SPI screen(/*dc=*/TFT_DC,/*cs=*/TFT_CS,/*rst=*/TFT_RST);
 
     void setup() {
-        Serial.begin(115200);
-        screen.begin();
+         Serial.begin(115200);
+         screen.begin();
     }
 
     void loop(){
@@ -74,7 +74,7 @@
 ## begin
 *  **C原型:**
 
-```
+```C++
 void DFRobot_GDL::begin()
 ```
 
@@ -85,7 +85,7 @@ void DFRobot_GDL::begin()
 ## drawPixel	
 * **C++/Arduino原型:**
 
-```
+```C++
 void DFRobot_GDL::drawPixel(int16_t x, int16_t y, uint16_t color)
 ```
 
@@ -100,7 +100,7 @@ void DFRobot_GDL::drawPixel(int16_t x, int16_t y, uint16_t color)
 ## fillScreen	
 * **C++/Arduino原型:**
 
-```
+```C++
 void DFRobot_GDL::fillScreen(uint16_t color)
 ```
 
@@ -112,7 +112,7 @@ void DFRobot_GDL::fillScreen(uint16_t color)
 ## drawFastVLine	
 * **C++/Arduino原型:**
 
-```
+```C++
 void DFRobot_GDL::drawFastVLine(int16_t x, int16_t y, int16_t h, uint16_t color)
 ```
 
@@ -128,7 +128,7 @@ void DFRobot_GDL::drawFastVLine(int16_t x, int16_t y, int16_t h, uint16_t color)
 ## drawFastHLine	
 * **C++/Arduino原型:**
 
-```
+```C++
 void DFRobot_GDL::drawFastHLine(int16_t x, int16_t y, int16_t h, uint16_t color)
 ```
 
@@ -143,7 +143,7 @@ void DFRobot_GDL::drawFastHLine(int16_t x, int16_t y, int16_t h, uint16_t color)
 ## drawRect	
 * **C++/Arduino原型:**
 
-```
+```C++
 void DFRobot_GDL::drawRect(int16_t x, int16_t y, int16_t w, int16_t h, uint16_t color)
 ```
 
@@ -160,7 +160,7 @@ void DFRobot_GDL::drawRect(int16_t x, int16_t y, int16_t w, int16_t h, uint16_t 
 ## fillRect	
 * **C++/Arduino原型:**
 
-```
+```C++
 void DFRobot_GDL::fillRect(int16_t x, int16_t y, int16_t w, int16_t h, uint16_t color)
 ```
 
@@ -177,7 +177,7 @@ void DFRobot_GDL::fillRect(int16_t x, int16_t y, int16_t w, int16_t h, uint16_t 
 ## drawCircle	
 * **C++/Arduino原型:**
 
-```
+```C++
 void DFRobot_GDL::drawCircle(int16_t x0, int16_t y0, int16_t r, uint16_t color)
 ```
 
@@ -192,7 +192,7 @@ void DFRobot_GDL::drawCircle(int16_t x0, int16_t y0, int16_t r, uint16_t color)
 ## drawCircleHelper
 * **C++/Arduino原型:**
 
-```
+```C++
 void GDFRobot_GDL::drawCircleHelper(int16_t x0, int16_t y0, int16_t r, uint8_t cornername,uint16_t color)
 ```
 
@@ -208,7 +208,7 @@ void GDFRobot_GDL::drawCircleHelper(int16_t x0, int16_t y0, int16_t r, uint8_t c
 ## fillCircle	
 * **C++/Arduino原型:**
 
-```
+```C++
 void DFRobot_GDL::fillCircle(int16_t x0, int16_t y0, int16_t r, uint16_t color)
 ```
 
@@ -223,7 +223,7 @@ void DFRobot_GDL::fillCircle(int16_t x0, int16_t y0, int16_t r, uint16_t color)
 ## fillCircleHelper	
 * **C++/Arduino原型:**
 
-```
+```C++
 void DFRobot_GDL::fillCircleHelper(int16_t x0, int16_t y0, int16_t r, uint8_t cornername,int16_t delta, uint16_t color)
 ```	
 
@@ -239,7 +239,7 @@ void DFRobot_GDL::fillCircleHelper(int16_t x0, int16_t y0, int16_t r, uint8_t co
 ## drawTriangle	
 * **C++/Arduino原型:**
 
-```
+```C++
 void DFRobot_GDL::drawTriangle(int16_t x0, int16_t y0, int16_t x1, int16_t y1,int16_t x2, int16_t y2, uint16_t color)
 ```
 
@@ -258,7 +258,7 @@ void DFRobot_GDL::drawTriangle(int16_t x0, int16_t y0, int16_t x1, int16_t y1,in
 ## fillTriangle	
 * **C++/Arduino原型:**
 
-```
+```C++
 void DFRobot_GDL::fillTriangle(int16_t x0, int16_t y0, int16_t x1, int16_t y1,int16_t x2, int16_t y2, uint16_t color)
 ```  
 
@@ -276,7 +276,7 @@ void DFRobot_GDL::fillTriangle(int16_t x0, int16_t y0, int16_t x1, int16_t y1,in
 ## drawRoundRect	
 * **C++/Arduino原型:**
 
-```
+```C++
 void DFRobot_GDL::drawRoundRect(int16_t x0, int16_t y0, int16_t w, int16_t h,int16_t radius, uint16_t color)
 ```
 
@@ -295,7 +295,7 @@ void DFRobot_GDL::drawRoundRect(int16_t x0, int16_t y0, int16_t w, int16_t h,int
 ## fillRoundRect	
 * **C++/Arduino原型:**
 
-```
+```C++
 void DFRobot_GDL::fillRoundRect(int16_t x0, int16_t y0, int16_t w, int16_t h,int16_t radius, uint16_t color)
 ```  
 
@@ -313,7 +313,7 @@ void DFRobot_GDL::fillRoundRect(int16_t x0, int16_t y0, int16_t w, int16_t h,int
 ## drawBitmap
 * **C++/Arduino原型:**
 
-```
+```C++
 void DFRobot_GDL::drawBitmap(int16_t x, int16_t y, const uint8_t bitmap[],int16_t w, int16_t h, uint16_t color)
 
 void DFRobot_GDL::drawBitmap(int16_t x, int16_t y, const uint8_t bitmap[],int16_t w, int16_t h, uint16_t color, uint16_t bg)
@@ -338,7 +338,7 @@ void DFRobot_GDL::drawBitmap(int16_t x, int16_t y, uint8_t *bitmap,int16_t w, in
 ## drawXBitmap 
 * C++/Arduino原型:
  
-```
+```C++
 void DFRobot_GDL::drawXBitmap(int16_t x, int16_t y, const uint8_t bitmap[],int16_t w, int16_t h, uint16_t color)
 ```
 * **说明:** `drawXBitmap`绘制`progmemm`驻留的XBitMap文件`(*.xbm)`，从`GIMP`导出。从GIMP导出到*.xbm、重命名*.xbm到*.c并在编辑器中打开。C数组可以直接与此函数一起使用。该函数没有ram驻留版本;如果生成位图在RAM中，使用drawBitmap()定义的格式并调用它。在指定的`x`,`y`位置（位图的左上角）绘制一个单色位图。位图的某些部分可能不在显示边界之内。位图由数组指定`bitmap`或。`w`,`h`为位图的高度和宽度；`color`画16位5-6-5的单色图片颜色。
@@ -355,7 +355,7 @@ void DFRobot_GDL::drawXBitmap(int16_t x, int16_t y, const uint8_t bitmap[],int16
 ## drawGrayscaleBitmap
 * **C++/Arduino原型:**
     
-```
+```C++
 void DFRobot_GDL::drawGrayscaleBitmap(int16_t x, int16_t y, const uint8_t bitmap[],int16_t w, int16_t h)
 
 void DFRobot_GDL::drawGrayscaleBitmap(int16_t x, int16_t y, uint8_t *bitmap,int16_t w, int16_t h)
@@ -378,7 +378,7 @@ void DFRobot_GDL::drawGrayscaleBitmap(int16_t x, int16_t y,uint8_t *bitmap, uint
 ## drawRGBBitmap
 * **C++/Arduino原型:**
 
-```
+```C++
 void DFRobot_GDL::drawRGBBitmap(int16_t x, int16_t y, const uint16_t bitmap[],int16_t w, int16_t h)
 
 void DFRobot_GDL::drawRGBBitmap(int16_t x, int16_t y, uint16_t *bitmap,int16_t w, int16_t h)
@@ -401,7 +401,7 @@ void DFRobot_GDL::drawRGBBitmap(int16_t x, int16_t y,uint16_t *bitmap, uint8_t *
 ## drawChar
 * **C++/Arduino原型:**
 
-```
+```C++
 void DFRobot_GDL::drawChar(int16_t x, int16_t y, unsigned char c, uint16_t color,uint16_t bg, uint8_t size)
 
 void DFRobot_GDL::drawChar(int16_t x, int16_t y, unsigned char c, uint16_t color,uint16_t bg, uint8_t size_x,uint8_t size_y)
@@ -421,7 +421,7 @@ void DFRobot_GDL::drawChar(int16_t x, int16_t y, unsigned char c, uint16_t color
 ## getTextBounds
 * **C++/Arduino原型:**
 
-```
+```C++
 void DFRobot_GDL::getTextBounds(const char *string, int16_t x, int16_t y,int16_t *x1, int16_t *y1, uint16_t *w, uint16_t *h)
 
 void DFRobot_GDL::getTextBounds(const __FlashStringHelper *s, int16_t x, int16_t y,int16_t *x1, int16_t *y1, uint16_t *w, uint16_t *h)
@@ -445,7 +445,7 @@ void DFRobot_GDL::getTextBounds(const String &str, int16_t x, int16_t y,int16_t 
 ## getRotation
 * **C原型:**
 
-```
+```C++
 uint8_t getRotation(void)
 ```
 
@@ -463,7 +463,7 @@ uint8_t getRotation(void)
 ## getCursorX
 * **C原型:**
 
-```
+```C++
 int16_t getCursorX(void)
 ```
 
@@ -474,7 +474,7 @@ int16_t getCursorX(void)
 ## getCursorY
 * **C原型:**
 
-```
+```C++
 int16_t getCursorY(void)
 ```
 
@@ -486,7 +486,7 @@ int16_t getCursorY(void)
 ## setTextSize
 * **C++/Arduino原型:**
 
-```
+```C++
 void DFRobot_GDL::setTextSize(uint8_t s)
 
 void DFRobot_GDL::setTextSize(uint8_t sx, uint8_t sy)
@@ -502,7 +502,7 @@ void DFRobot_GDL::setTextSize(uint8_t sx, uint8_t sy)
 ## setFont
 * **C++/Arduino原型:**
 
-```
+```C++
 void DFRobot_GDL::setFont(const GFXfont *f = NULL)
 ```
 
@@ -515,7 +515,7 @@ void DFRobot_GDL::setFont(const GFXfont *f = NULL)
 ## setRotation
 * **C++/Arduino原型:**
 
-```
+```C++
 void DFRobot_GDL::setRotation(uint8_t r)
 ```
 
@@ -535,7 +535,7 @@ void DFRobot_GDL::setRotation(uint8_t r)
 ## setCursor
 * **C原型:**
 
-```
+```C++
 void setCursor(int16_t x, int16_t y)
 ```
 
@@ -549,7 +549,7 @@ void setCursor(int16_t x, int16_t y)
 ## setTextColor
 * **C原型:**
 
-```
+```C++
 void setTextColor(uint16_t c)
 
 void setTextColor(uint16_t c, uint16_t bg)
@@ -565,7 +565,7 @@ void setTextColor(uint16_t c, uint16_t bg)
 ## setTextWrap
 * **C原型:**
 
-```
+```C++
 void setTextWrap(uint16_t c)
 ```
 
@@ -578,7 +578,7 @@ void setTextWrap(uint16_t c)
 ## width
 * **C原型:**
 
-```
+```C++
 int16_t width(void)
 ```
 
@@ -589,7 +589,7 @@ int16_t width(void)
 ## hight
 * **C原型:**
 
-```
+```C++
 int16_t hight(void)
 ```
 
@@ -600,7 +600,7 @@ int16_t hight(void)
 ## cp437
 * **C原型:**
 
-```
+```C++
 void cp437(boolean x=true)
 ```
 
