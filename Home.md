@@ -1,1 +1,2 @@
-Welcome to the DFRobot_GDL wiki!
+* [中文 wiki](https://github.com/cdjq/DFRobot_GDL/wiki/中文WIKI)
+* [English wiki](https://github.com/cdjq/DFRobot_GDL/wiki/English-WIKI)
