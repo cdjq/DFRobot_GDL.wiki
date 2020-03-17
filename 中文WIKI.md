@@ -1,5 +1,3 @@
-* [Visit English wiki](https://github.com/cdjq/DFRobot_GDL/wiki/English-WIKI)
-
 # GDL的API函数列表
 * [C++/Aduino示例教程](#C++/Aduino示例教程)
 * [参考](#参考)
@@ -36,6 +34,22 @@
     * [width](#width)
     * [hight](#hight)
     * [cp437](#cp437)
+* [UI](#UI)
+    * [begin](#begin)
+    * [setTheme](#setTheme)
+    * [setGestureArea](#setGestureArea)
+    * [draw](#draw)
+    * [drawString](#drawString)
+    * [refresh](#refresh)
+    * [endInput](#endInput)
+    * [getGestureArea](#getGestureArea)
+    * [creatKeyPad](#creatKeyPad)
+    * [creatButton](#creatButton)
+    * [creatText](#creatText)
+    * [creatSlider](#creatSlider)
+    * [creatSwitch](#creatSwitch)
+    * [creatTableview](#creatTableview)
+    * [creatBar](#creatBar)
 	
 	
 # C++/Aduino示例教程
@@ -612,4 +626,322 @@ void cp437(boolean x=true)
 
 * **返回值:** 无
 
+# UI
+# C++/Aduino示例教程
+```C++
+#include "DFRobot_UI.h"
+#include "Arduino.h"
+#include "DFRobot_GDL.h"
+#include "DFRobot_Touch.h"
 
+/*M0*/
+#if defined ARDUINO_SAM_ZERO
+#define TFT_DC  7
+#define TFT_CS  5
+#define TFT_RST 6
+#define TOUCH_CS A3
+/*ESP32 and ESP8266*/
+#elif defined(ESP32) || defined(ESP8266)
+#define TFT_DC  D3
+#define TFT_CS  D4
+#define TFT_RST D5
+#define TOUCH_CS D6
+/*AVR系列主板*/
+#else
+#define TFT_DC  2
+#define TFT_CS  3
+#define TFT_RST 4
+#define TOUCH_CS 5
+#endif
+
+//触摸构造函数，构造触摸的对象
+DFRobot_Touch_XPT2046 touch(/*cs=*/TOUCH_CS);
+//屏幕构造函数，构造屏幕的对象
+DFRobot_ILI9341_240x320_HW_SPI screen(/*dc=*/TFT_DC,/*cs=*/TFT_CS,/*rst=*/TFT_RST);
+
+/**
+ * @brief UI构造函数
+ * @param gdl 屏幕对象
+ * @param touch 触摸对象
+ */
+DFRobot_UI ui(&screen, &touch);
+
+uint8_t value1 = 0;
+uint8_t value2 = 0;
+uint8_t value3 = 0;
+//进度条bar1的回调函数
+void barCallback1(DFRobot_UI:: sBar_t &obj){
+    //自动让进度条值每次+1;
+   delay(50);
+    obj.setValue(value1);
+	if(value1 < 100) value1++;
+}
+//进度条bar2的回调函数
+void barCallback2(DFRobot_UI:: sBar_t &obj){
+    //自动让进度条值每次+1;
+    delay(50);
+    obj.setValue(value2);
+	if(value2 < 100) value2++;
+	
+}
+//进度条bar3的回调函数
+void barCallback3(DFRobot_UI:: sBar_t &obj){
+    //自动让进度条值每次+1;
+    delay(50);
+    obj.setValue(value3);
+	if(value3 < 100) value3++;
+}
+void setup()
+{
+  
+  Serial.begin(9600);
+  //ui初始化
+  ui.begin();
+  ui.setTheme(DFRobot_UI::MODERN);
+
+  //在屏幕上显示字符串
+  ui.drawString(/*x=*/33,/*y=*/screen.height()/5*4,"Page of loading",COLOR_RGB565_WHITE,ui.bgColor,/*fontsize =*/2,/*Invert=*/0);
+  //创建一个进度条控件
+  DFRobot_UI::sBar_t &bar1 = ui.creatBar();
+  /**用户自定义进度条参数*/
+  bar1.setStyle(DFRobot_UI::COLUMN);
+  bar1.fgColor = COLOR_RGB565_GREEN;
+  bar1.setCallback(barCallback1);
+  ui.draw(&bar1,/*x=*/33,/*y=*/screen.height()/5*3);
+  
+  DFRobot_UI::sBar_t &bar2 = ui.creatBar();
+  /**用户自定义进度条参数*/
+  bar2.setStyle(DFRobot_UI::CIRCULAR);
+  bar2.setCallback(barCallback2);
+  ui.draw(&bar2,/*x=*/120,/*y=*/screen.height()/5*2);
+
+  DFRobot_UI::sBar_t &bar3 = ui.creatBar();
+  /**用户自定义进度条参数*/
+  bar3.fgColor = COLOR_RGB565_BLUE;
+  bar3.setStyle(DFRobot_UI::BAR);
+  bar3.setCallback(barCallback3);
+  ui.draw(&bar3,/*x=*/(screen.width()-bar3.width)/2,/*y=*/screen.height()/5*1);
+}
+
+
+void loop()
+{
+  //刷新所有控件
+  ui.refresh();
+}
+```
+* **说明:** 
+    * `DFRobot_UI ui(&screen, &touch)`UI构造函数可以传入屏幕和触摸的对象。
+    * `DFRobot_UI ui(&screen, NULL)`UI构造函数可以只传入屏幕对象，其他对象为空。
+
+
+## begin 
+* **C++原形:**
+
+```C++
+void DFRobot_UI::begin()
+```
+
+* **说明:** `begin`初始化函数,初始化UI使用的参数。
+* **参数:** 无。
+* **返回值:** 无。
+
+## setTheme
+* **C++原形:**
+
+```C++
+void DFRobot_UI::setTheme(eTheme_t the)
+```
+
+* **说明:** `setTheme`设置UI主题函数,初始化UI使用到的参数。`the`是eTheme_t类型数据，包含了了两种主题。
+* **参数:** 
+    * `the`:CLASSIC是经典主题，MODERN是流行主题。
+* **返回值:** 无
+
+## setGestureArea
+* **C++原形:**
+
+```C++
+void DFRobot_UI::setGestureArea(uint16_t x,uint16_t y,uint16_t width,uint16_t height)
+```
+
+* **说明:** `setGestureArea`设置触摸的手势识别区域。
+* **参数:** 
+    * `x`:识别区域的开始位置的x坐标。
+    * `x`:识别区域的开始位置的y坐标。
+    * `width`:识别区域的宽度。
+    * `height`:识别区域的高度。
+* **返回值:** 无
+
+## draw
+* **C++原形:**
+
+```C++
+void DFRobot_UI::draw(sObject_t *obj,uint16_t posx = 0,uint16_t posy = 0,uint16_t width = 0,uint16_t height = 0)
+```
+
+* **说明:** 绘制控件。
+* **参数:** 
+    * `obj`:控件对象
+    * `posx`: 控件的x坐标
+    * `posy`: 控件的y坐标
+    * `width`: 控件的宽度
+    * `height`: 控件的高度
+* **返回值:** 无
+
+## drawString
+* **C++原形:**
+
+```C++
+void DFRobot_UI::drawString(int16_t x, int16_t y, char  *c, uint16_t color, uint16_t bg, uint8_t size, boolean mode)
+```
+
+* **说明:** 绘制字符串。在(`x,y`)的位置开始绘制字符串`c`。
+* **参数:** 
+    * `x`: 所需绘制字符串在屏幕上的x坐标
+    * `y`: 所需绘制字符串在屏幕上的x坐标
+    * `c`: 字符数组的指针
+    * `color`: 字体的颜色
+    * `bg`: 字体背景的颜色
+    * `size`: 字体的大小
+    * `mode`:字体显示模式。`0`:正常显示;`1`:颜色反转
+* **返回值:** 无
+
+## refresh
+* **C++原形:**
+
+```C++
+void DFRobot_UI::refresh()
+```
+
+* **说明:** `refresh`刷新屏幕。
+* **参数:** 无
+* **返回值:** 无
+
+## endInput
+* **C++原形:**
+
+```C++
+void DFRobot_UI::endInput()
+```
+
+* **说明:** `endInput`使文本框停止输入。
+* **参数:** 无
+* **返回值:** 无
+
+## getGestureArea
+* **C原形:**
+
+```C++
+eGestures_t getGestures()
+```
+
+* **说明:** `getGestureArea`获取手势。
+* **参数:** 无
+* **返回值:** `eGestures_t`类型的数据，代表着不同的手势。 
+
+返回参数      |    描述
+-----------: | :-----------
+UPGLIDE      | 向上滑动
+DOWNGLIDE    | 向下滑动
+LEFTGLIDE    | 向左滑动
+RIGHTGLIDE   | 向右滑动   
+LONGPRESSDE  | 长按屏幕
+SINGLECLICK  | 单击屏幕
+DOUBLECLICK  | 双击屏幕
+NONE         | 没有手势
+
+## creatKeyPad
+* **C原形:**
+
+```C++
+sKeyPad_t &creatKeyPad()
+```
+
+* **说明:** `creatKeyPad`在屏幕上创建一个数字键盘。
+* **参数:** 无
+* **返回值:** 数字键盘对象的地址。
+
+## creatButton
+* **C原形:**
+
+```C++
+sButton_t &creatButton()
+```
+
+* **说明:** `creatButton`在屏幕上创建一个按钮控件。
+* **参数:** 无
+* **返回值:** 按钮对象的地址。
+
+## creatText
+* **C原形:**
+
+```C++
+sTextBox_t &creatText()
+```
+
+* **说明:** `creatText`在屏幕上创建一个文本框控件。
+* **参数:** 无
+* **返回值:** 文本框对象的地址。
+
+## creatSlider
+* **C原形:**
+
+```C++
+sSlider_t &creatSlider()
+```
+
+* **说明:** `creatSlider`在屏幕上创建一个滑条控件。
+* **参数:** 无
+* **返回值:** 滑条对象的地址。
+
+## creatSwitch
+* **C原形:**
+
+```C++
+sSwitch_t &creatSwitch()
+```
+
+* **说明:** `creatSwitch`在屏幕上创建一个开关控件。
+* **参数:** 无
+* **返回值:** 开关对象的地址。
+
+## creatTableview
+* **C原形:**
+
+```C++
+sTableview_t &creatTableview()
+```
+
+* **说明:** `creatTableview`在屏幕上创建一个表单视图控件。
+* **参数:** 无
+* **返回值:** 表单视图对象的地址。
+
+## creatBar
+* **C原形:**
+
+```C++
+sBar_t &creatBar()
+```
+
+* **说明:** `creatBar`在屏幕上创建一个进度条。
+* **参数:** 无
+* **返回值:** 进度条对象的地址。
+
+# Touch
+## Touch构造函数
+* DFRobot_Touch_GT911
+    * **说明:** 触摸芯片GT911的构造函数
+    * **用法:**
+```C++
+//触摸构造函数，构造触摸的对象
+DFRobot_Touch_GT911 touch(/*cs=*/TOUCH_CS);
+```
+
+* DFRobot_Touch_XPT20466
+    * **说明:** 触摸芯片XPT2046的构造函数
+    * **用法:**
+```C++
+//触摸构造函数，构造触摸的对象
+DFRobot_Touch_XPT2046 touch(/*cs=*/TOUCH_CS);
+```
