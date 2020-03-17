@@ -50,6 +50,7 @@
     * [creatSwitch](#creatSwitch)
     * [creatTableview](#creatTableview)
     * [creatBar](#creatBar)
+* [Touch](#Touch)
 	
 	
 # C++/Aduino示例教程
